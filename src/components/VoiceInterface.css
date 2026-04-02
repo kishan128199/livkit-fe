@@ -1,0 +1,443 @@
+.voice-ui {
+  width: min(100%, 760px);
+  min-height: calc(100svh - 96px);
+  padding: 28px;
+  border-radius: 32px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.88), transparent 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 255, 0.92) 100%);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(16px);
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+.voice-ui__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.voice-ui__eyebrow {
+  margin: 0 0 8px;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.voice-ui__title {
+  margin: 0;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  letter-spacing: -0.05em;
+  color: #0f172a;
+}
+
+.voice-ui__header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.voice-ui__connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.voice-ui__connection::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.voice-ui__connection--connected {
+  color: #166534;
+  border-color: rgba(34, 197, 94, 0.2);
+  background: rgba(220, 252, 231, 0.95);
+}
+
+.voice-ui__connection--warning {
+  color: #9a3412;
+  border-color: rgba(251, 146, 60, 0.26);
+  background: rgba(255, 237, 213, 0.95);
+}
+
+.voice-ui__connection--neutral {
+  color: #1d4ed8;
+  border-color: rgba(96, 165, 250, 0.22);
+  background: rgba(239, 246, 255, 0.95);
+}
+
+.voice-ui__disconnect {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  box-shadow: 0 16px 24px rgba(239, 68, 68, 0.18);
+  color: #ffffff;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.voice-ui__disconnect:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 28px rgba(239, 68, 68, 0.24);
+}
+
+.voice-ui__disconnect:focus-visible {
+  outline: 3px solid rgba(239, 68, 68, 0.22);
+  outline-offset: 4px;
+}
+
+.voice-ui__disconnect:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.voice-ui__feedback {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: rgba(254, 242, 242, 0.95);
+  color: #b91c1c;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.voice-ui__audio-unlock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  background: rgba(239, 246, 255, 0.96);
+}
+
+.voice-ui__audio-unlock-copy {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.voice-ui__audio-unlock-button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  box-shadow: 0 16px 24px rgba(37, 99, 235, 0.18);
+  color: #ffffff;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.voice-ui__audio-unlock-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 28px rgba(37, 99, 235, 0.24);
+}
+
+.voice-ui__audio-unlock-button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  outline-offset: 4px;
+}
+
+.voice-ui__agent-state {
+  justify-self: start;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.voice-ui__visualizer {
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.voice-ui__visualizer-empty {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+.voice-ui__transcript {
+  min-height: 280px;
+  max-height: 100%;
+  padding: 18px;
+  border-radius: 28px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.voice-ui__transcript-empty {
+  margin: auto 0;
+  text-align: center;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.voice-ui__message {
+  max-width: 84%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voice-ui__message--user {
+  align-self: flex-end;
+}
+
+.voice-ui__message--agent {
+  align-self: flex-start;
+}
+
+.voice-ui__message-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.voice-ui__message-bubble {
+  padding: 14px 16px;
+  border-radius: 22px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.voice-ui__message--user .voice-ui__message-bubble {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.voice-ui__message--agent .voice-ui__message-bubble {
+  background: rgba(241, 245, 249, 0.95);
+  color: #0f172a;
+}
+
+.voice-ui__controls {
+  display: flex;
+  justify-content: center;
+}
+
+.voice-ui__microphone {
+  min-width: 220px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 18px;
+  color: #ffffff;
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.voice-ui__microphone--on {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 16px 24px rgba(239, 68, 68, 0.18);
+}
+
+.voice-ui__microphone--off {
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  box-shadow: 0 16px 24px rgba(37, 99, 235, 0.18);
+}
+
+.voice-ui__microphone:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.voice-ui__microphone:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  outline-offset: 4px;
+}
+
+.voice-ui__microphone:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+  box-shadow: none;
+}
+
+.voice-visualizer-shell {
+  width: 100%;
+  height: 96px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1px solid #bfdbfe;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.88), transparent 60%),
+    linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.voice-bar-visualizer.lk-audio-bar-visualizer {
+  width: 100%;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+}
+
+.voice-bar-visualizer > .voice-bar.lk-audio-bar {
+  width: 8px;
+  min-width: 8px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.08);
+}
+
+.voice-bar-visualizer[data-lk-va-state="speaking"] > .voice-bar.lk-audio-bar,
+.voice-bar-visualizer > .voice-bar.lk-audio-bar.lk-highlighted,
+.voice-bar-visualizer > .voice-bar.lk-audio-bar[data-lk-highlighted="true"] {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.28);
+}
+
+@media (max-width: 720px) {
+  .voice-ui {
+    min-height: calc(100svh - 36px);
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .voice-ui__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .voice-ui__header-actions {
+    justify-content: flex-start;
+  }
+
+  .voice-ui__audio-unlock {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .voice-ui__audio-unlock-button {
+    width: 100%;
+  }
+
+  .voice-ui__message {
+    max-width: 100%;
+  }
+
+  .voice-ui__microphone {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .voice-ui {
+    border-color: rgba(148, 163, 184, 0.18);
+    background:
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 54%),
+      linear-gradient(180deg, rgba(10, 17, 30, 0.92) 0%, rgba(9, 18, 33, 0.94) 100%);
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.5);
+  }
+
+  .voice-ui__title {
+    color: #f8fafc;
+  }
+
+  .voice-ui__feedback {
+    border-color: rgba(248, 113, 113, 0.22);
+    background: rgba(69, 10, 10, 0.8);
+    color: #fecaca;
+  }
+
+  .voice-ui__audio-unlock {
+    border-color: rgba(96, 165, 250, 0.22);
+    background: rgba(15, 23, 42, 0.72);
+  }
+
+  .voice-ui__audio-unlock-copy {
+    color: #bfdbfe;
+  }
+
+  .voice-ui__agent-state {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+  }
+
+  .voice-ui__visualizer,
+  .voice-ui__transcript {
+    border-color: rgba(148, 163, 184, 0.16);
+    background: rgba(15, 23, 42, 0.62);
+  }
+
+  .voice-ui__visualizer-empty,
+  .voice-ui__transcript-empty,
+  .voice-ui__message-role {
+    color: #94a3b8;
+  }
+
+  .voice-ui__message--agent .voice-ui__message-bubble {
+    background: rgba(30, 41, 59, 0.96);
+    color: #e2e8f0;
+  }
+
+  .voice-visualizer-shell {
+    border-color: rgba(96, 165, 250, 0.24);
+    background:
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%),
+      linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.94) 100%);
+  }
+
+  .voice-bar-visualizer > .voice-bar.lk-audio-bar {
+    background: rgba(96, 165, 250, 0.2);
+    box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.08);
+  }
+}
